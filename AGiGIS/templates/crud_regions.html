@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    {% endif %}
+
+    <div class="grid-column-100">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.name.label }}
+                {{ form.name|as_widget:"input" }}
+            </div>
+            <div class="form-group">
+                {{ form.layer.label }}
+                {{ form.layer|as_widget:"input" }}
+            </div>
+            <div class="form-group">
+                {{ form.year.label }}
+                {{ form.year|as_widget:"input" }}
+            </div>
+            <div class="form-group">
+                {{ form.quarter.label }}
+                {{ form.quarter|as_widget:"input" }}
+            </div>
+            <div class="form-group">
+                {{ form.geojson_file.label }}
+                {{ form.geojson_file|as_widget:"input" }}
+            </div>
+            <div class="form-group">
+                {{ form.color.label }}
+                {{ form.color|as_widget:"input" }}
+            </div>
+            <button type="submit" class="button button-primary">Загрузить файл</button>
+        </form>
+    </div>
+
+    <div class="grid-column-100">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form_for_file }}
+            <button type="submit" class="button button-primary">Загрузить файл</button>
+        </form>
+    </div>
+
+    <div class="grid-column-100">
+        <table class="table">
+            <thead class="table-header">
+                <tr>
+                    <th>id</th>
+                    <th>Наименование</th>
+                    <th>Слой</th>
+                    <th>Год</th>
+                    <th>Квартал</th>
+                    <th>Файл</th>
+                    <th>Цвет</th>
+                    <th>Редактировать</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in files %}
+                    <tr class="table-row">
+                        <td class="table-cell">{{ file.id }}</td>
+                        <td class="table-cell">{{ file.name }}</td>
+                        <td class="table-cell">{{ file.layer }}</td>
+                        <td class="table-cell">{{ file.year }}</td>
+                        <td class="table-cell">{{ file.quarter }}</td>
+                        <td class="table-cell">{{ file.geojson_file }}</td>
+                        <td class="table-cell">{{ file.color }}</td>
+                        <td class="table-cell"><a href="#">Ред.</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

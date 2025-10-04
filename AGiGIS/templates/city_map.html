@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="grid-column-100">
+        <h2>Возможности</h2>
+        <p>Кликните на функцию, чтобы раскрыть её</p>
+        <div class="scrollarea">
+            <div class="grid">
+                <div class="grid-column-50">
+                    <div class="card">
+                        <div class="card-content">
+                            <strong>📍 Отображение точки</strong>
+                            <p>Принимает вводимые координаты в формате: широта, долгота. Отмечает точку на карте при помощи модифицируемого маркера.</p>
+                        </div>
+                        <div class="card-content">
+                            <form method="post">
+                                {% csrf_token %}
+                                <label>Точка (широта, долгота):</label>
+                                <input type="text" class="input" name="coordinates">
+                                <button type="submit" class="button button-primary">Перейти к точке</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-column-50">
+                    <div class="card">
+                        <div class="card-content">
+                            <strong># Обработка геохэша</strong>
+                            <p>Конвертирует вводимый геохэш в коордианты и наоборот.</p>
+                        </div>
+                        <div class="card-content">
+                            <form method="post">
+                                {% csrf_token %}
+                                <label>Введите геохэш или координаты:</label>
+                                <input type="text" class="input" name="geohash">
+                                <button type="submit" class="button button-primary">Декодировать</button>
+                                <button type="submit" class="button button-primary">Кодировать</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-column-50">
+                    <div class="card">
+                        <div class="card-content">
+                            <strong>🔲 Выделить область</strong>
+                            <p>Принимает геохэш и выделяет соответствующую область на карте.</p>
+                        </div>
+                        <div class="card-content">
+                            <form method="post">
+                                {% csrf_token %}
+                                <label>Введите геохэш:</label>
+                                <input type="text" class="input" name="geohash">
+                                <button type="submit" class="button button-primary">Выделить область</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-column-50">
+                    <div class="card">
+                        <div class="card-content">
+                            <strong>🛣️ Построение маршрута</strong>
+                            <p>Строит перемещения маршрут на карте, при помощи двух вводимых координат.</p>
+                        </div>
+                        <div class="card-content">
+                            <form method="post">
+                                {% csrf_token %}
+                                {{ form_route.as_p }}
+                                <button type="submit" class="button button-primary">Построить маршрут</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-column-50">
+                    <div class="card">
+                        <div class="card-content">
+                            <strong>📤 Загрузка файла</strong>
+                            <p>Принимает загружаемый файл в формате csv с указанием имени слоя и типа.</p>
+                        </div>
+                        <div class="card-content">
+                            <form method="post" enctype="multipart/form-data">
+                                <label>Маркеры</label><input type="radio" name="layer_type" value="markers">
+                                <label>Маршрут</label><input type="radio" name="layer_type" value="route">
+                                <label>Тепловая карта</label><input type="radio" name="layer_type" value="heatmap">
+                                <label>Полигон</label><input type="radio" name="layer_type" value="polygon">
+                                <label>Геохеш</label><input type="radio" name="layer_type" value="geohash">
+                                <input type="file" class="input" name="file">
+                                <button type="submit" class="button button-primary">Загрузить</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-column-50">
+                    <div class="card">
+                        <div class="card-content">
+                            <strong>📁 Выбор слоя</strong>
+                            <p>После загрузки файла выберите слои для их визуализации.</p>
+                        </div>
+                        <div class="card-content">
+                            <label>Выберите слой</label>
+                            <select class="input">
+                                {% for layer in layers %}
+                                    <option>{{ layer }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid-column-100">
+            <label>Выберите год:</label>
+            <select class="input" name="year">
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+            </select>
+            <label>Выберите квартал:</label>
+            <select class="input" name="quarter">
+                <option value="Q1">Q1</option>
+                <option value="Q2">Q2</option>
+                <option value="Q3">Q3</option>
+                <option value="Q4">Q4</option>
+            </select>
+            <button type="submit" class="button button-primary">Применить</button>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Картографический сервис ЦК АГиГИС</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="map-section">
+                <strong class="text-large">Картографический сервис ЦК АГиГИС</strong>
+                <div class="d-flex justify-between align-center">
+                    <span class="text-medium">Панель администратора</span>
+                    <a href="{% url 'hello' %}" class="link-action">Начальная страница</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    {% block content %}{% endblock %}
+</body>
+</html>

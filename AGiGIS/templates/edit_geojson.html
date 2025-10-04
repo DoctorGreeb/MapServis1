@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    {% endif %}
+
+    <div class="grid-column-100">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.file.label }}
+                {{ form.file|as_widget:"input" }}
+            </div>
+            <div class="form-group">
+                {{ form.name.label }}
+                {{ form.name|as_widget:"input" }}
+            </div>
+            <button type="submit" class="button button-primary">Сохранить файл</button>
+        </form>
+    </div>
+{% endblock %}
